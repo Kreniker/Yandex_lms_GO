@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"math"
 	"time"
 )
@@ -40,4 +41,19 @@ func (c *PriceCalculator) CalculatePrice(trip TripParameters, now time.Time, wea
 	finalPrice := base * timeMult * weatherMult * trafficMult
 
 	return ApplyPriceLimits(math.Round(finalPrice))
+}
+
+func main() {
+	calculator := PriceCalculator{
+		TrafficClient: &RealTrafficClient{}, // В продакшене используется настоящий клиент, а мы подключим структуру-заглушку для имитации его работы
+	}
+
+	price := calculator.CalculatePrice(
+		TripParameters{Distance: 8.5, Duration: 20},
+		time.Now(),
+		WeatherData{HeavyRain, 10},
+		55.751244, 37.618423,
+	)
+
+	fmt.Printf("Ваша цена: %.0f руб.\n", price)
 }
