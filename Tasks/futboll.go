@@ -14,8 +14,9 @@ func (p *Player) calculateRating() {
 	var r float64 = float64(p.Goals) + float64(p.Assists)/2
 	if p.Misses == 0 {
 		p.Rating = r
-	}
-	p.Rating = r / float64(p.Misses)
+	} else {
+		p.Rating = r / float64(p.Misses)
+  }
 }
 func NewPlayer(name string, goals, misses, assists int) Player {
 	p := Player{Name: name, Goals: goals, Misses: misses, Assists: assists, Rating: 0}
@@ -58,10 +59,18 @@ func gmSort(players []Player) []Player {
 		newPlayers[i] = players[i]
 	}
 	sort.Slice(newPlayers, func(i, j int) bool {
-		if newPlayers[i].Goals/newPlayers[i].Misses == newPlayers[j].Goals/newPlayers[j].Misses {
+		mi := newPlayers[i].Misses
+		if mi == 0 {
+			mi = 1
+		}
+		mj := newPlayers[j].Misses
+		if mj == 0 {
+			mj = 1
+		}
+		if newPlayers[i].Goals/mi == newPlayers[j].Goals/mj {
 			return newPlayers[i].Name < newPlayers[j].Name
 		}
-		return newPlayers[i].Goals/newPlayers[i].Misses > newPlayers[j].Goals/newPlayers[j].Misses
+		return newPlayers[i].Goals/mi > newPlayers[j].Goals/mj
 	})
 	return newPlayers
 }
