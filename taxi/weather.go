@@ -12,3 +12,19 @@ type WeatherData struct {
     Condition WeatherCondition
     WindSpeed int
 }
+
+func GetWeatherMultiplier(weather WeatherData) float64 {
+	var res float64 = 1.0
+	switch weather.Condition {
+	case Rain:
+		res += 0.125
+	case HeavyRain:
+		res += 0.15
+	case Snow:
+		res += 0.2
+	}
+	if weather.WindSpeed > 15 {
+		res += 0.1
+	}
+	return res
+}
