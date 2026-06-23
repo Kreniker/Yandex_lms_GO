@@ -11,7 +11,7 @@ func ArrayDiff(a, b []int) (r []int) {
   return // a-b
 }
 
-func main() {
+func lim() {
   limit := 125
   r := make(int[], 5)
   res := 0

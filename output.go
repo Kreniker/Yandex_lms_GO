@@ -7,6 +7,7 @@ func output() {
 	var room int
 	var password int
 	var hours float64
+	fmt.Println(3/2)
 	fmt.Scanln(&name)
 	fmt.Scanln(&room)
 	fmt.Scanln(&password)
@@ -19,4 +20,5 @@ func output() {
 			password,
 		),
 	)
+
 }
