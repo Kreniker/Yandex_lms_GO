@@ -4,10 +4,11 @@ import (
 	"os"
 	"context"
 )
-/*
+
 type Reader interface {
     Read(p []byte) (n int, err error)
 }
+/*
 p - что записывает
 n - сколько байт записано
 Read считывает до len(p) байт из источника в заданный байтовый слайс p и
@@ -69,3 +70,25 @@ func ProcessData(ctx context.Context, reader io.Reader) error {
   return nil
 }
 //Оба возвращают разные типы, но оба реализуют интерфейс io.Reader
+//////////////////////////////////////////////////////////////////////
+type Writer interface {
+    Write(p []byte) (n int, err error)
+}
+func WriteData(writer io.Writer, data []byte) error{
+    bytesWritten, err := writer.Write(data) // Записываем данные
+    if err != nil {
+       // TODO: handle error.
+    }
+    fmt.Printf("Записано %d байт", bytesWritten)
+}
+func WriteInFile() {
+	file, err := os.Create("output.txt") // Создаём файл
+	if err != nil {
+		// TODO: handle error.
+	}
+	defer file.Close() // Закроем файл после записи
+	data := []byte("Hello, World!")
+	if err = WriteData(file, data); err != nil { // Запишем данные в файл
+		// TODO: handle error.
+	}
+}
