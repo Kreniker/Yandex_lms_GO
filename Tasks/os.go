@@ -2,13 +2,16 @@ package main
 
 import (
 	"bufio"
+	"io"
 	"os"
+	"time"
+	"errors"
 )
 
 func ReadContent(filename string) string {
 	data, err := os.ReadFile(filename)
 	if err != nil {
-			return ""
+		return ""
 	}
 	return string(data)
 }
@@ -39,18 +42,59 @@ func CopyFilePart(inputFilename, outFileName string, startpos int) error {
 		return err
 	}
 	defer fi.Close()
-	fo, err := os.OpenFile(outFileName, os.O_APPEND | os.O_WRONLY, 0600)
+	_, err = fi.Seek(int64(startpos), 0)
+	if err != nil {
+		return err
+	}
+	fo, err := os.Create(outFileName)
 	if err != nil {
 		return err
 	}
 	defer fo.Close()
-	scanner := bufio.NewScanner(fi)
-	fi.Seek(int64(startpos), 0)
+	_, err = io.Copy(fo, fi)
+	if err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func ModifyFile(filename string, pos int, val string) {
+	file, err := os.OpenFile(filename, os.O_WRONLY, 0666)
+	if err != nil {
+		return
+	}
+	defer file.Close()
+	_, err = file.Seek(int64(pos), io.SeekStart)
+	if err != nil {
+		return
+	}
+	_, _ = file.WriteString(val)
+}
+var ErrNoLogsFound = errors.New("no log entries found in the specified range")
+func ExtractLog(inputFileName string, start, end time.Time) ([]string, error) {
+	file, err := os.Open(inputFileName)
+	if err != nil {
+		return nil, err
+	}
+	defer file.Close()
+	var result []string
+	scanner := bufio.NewScanner(file)
 	for scanner.Scan() {
-		_, err := fo.WriteString(scanner.Text())
+		line := scanner.Text()
+		if len(line) < 10 {
+			continue
+		}
+		t, err := time.Parse("02.01.2006", line[:10])
 		if err != nil {
-			return err
+			continue
+		}
+		if !t.Before(start) && !t.After(end) {
+			result = append(result, line)
 		}
 	}
-	return nil
+	if len(result) == 0 {
+		return nil, ErrNoLogsFound
+	}
+	return result, nil
 }
