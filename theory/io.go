@@ -18,12 +18,12 @@ Read считывает до len(p) байт из источника в зада
 чтобы читать данные из разных источников
 */
 
-func ProcessData(ctx context.Context, fileName string) error{
+func ProcessData(ctx context.Context, fileName string) error {
   // Откроем файл
   file, err := os.Open(fileName)
   // Здесь обрабатываем данные 
 }
-func ProcessDataGoggleStorage(ctx context.Context, bucket, fileName string) error{
+func ProcessDataGoggleStorage(ctx context.Context, bucket, fileName string) error {
   // Клиент для работы с хранилищем
   client, err := storage.NewClient(ctx)
   if err != nil {
@@ -50,13 +50,13 @@ func OnlyProcessData(ctx context.Context, reader io.Reader) error{
   // Здесь обрабатываем данные 
 }
 
-
-readerLocal, err := OpenLocalFile("myfile.txt")
-if err != nil {
-    // TODO: handle error.
+func main_io () {
+  readerLocal, err := OpenLocalFile("myfile.txt")
+  if err != nil {
+      // TODO: handle error.
+  }
+  err = OnlyProcessData(ctx, readerLocal)
 }
-err = OnlyProcessData(ctx, readerLocal)
-
 
 //////////////////////////////////////////////////////////////////////
 func ProcessData(ctx context.Context, reader io.Reader) error {
