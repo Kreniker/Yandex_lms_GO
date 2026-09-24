@@ -1,9 +1,10 @@
 package main
+
 import (
-	"io"
 	"fmt"
-	"strings"
+	"io"
 )
+
 func WriteString(s string, w io.Writer) error {
 	bytes := []byte(s)
 	bytesWritten, err := w.Write(bytes)
@@ -27,26 +28,22 @@ func ReadString(r io.Reader) (string, error) {
 	}
 	return string(buf[:n]), nil
 }
-///////////////////////////////////////////
+
+// /////////////////////////////////////////
 type UpperWriter struct {
-    UpperString string
+	UpperString string
 }
 
-func (w UpperWriter) Write(p []byte) (n int, err error) {
-    str := strings.ToLower(string(p))
-		w.UpperString = str
-}
-
-func Contains(r io.Reader, seq []byte) (bool, error) {
-    data := make([]byte, 1024)
-    nr, err := r.Read(data)
-    if err != nil {
-        return false, err
-    }
-    for i := 0; i < nr; i++ {
-        if string(data[i : i + len(seq)]) == string(seq) {
-            return true, nil
-        }
-    }
-		return false, nil
+func Contains_io(r io.Reader, seq []byte) (bool, error) {
+	data := make([]byte, 1024)
+	nr, err := r.Read(data)
+	if err != nil {
+		return false, err
+	}
+	for i := 0; i < nr; i++ {
+		if string(data[i:i+len(seq)]) == string(seq) {
+			return true, nil
+		}
+	}
+	return false, nil
 }
