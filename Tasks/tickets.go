@@ -2,7 +2,6 @@ package main
 import (
     "strings"
     "time"
-		"fmt"
 )
 type Ticket struct {
 	Ticket string
@@ -34,10 +33,11 @@ func GetTasks(text string, user *string, status *string) []Ticket {
 	}
 	return res
 }
-
+/*
 func main() {
 	text := "TICKET-12345_Паша Попов_Готово_2024-01-01\nTICKET-12346_Иван Иванов_В работе_2024-01-02\nTICKET-12347_Анна Смирнова_Не будет сделано_2024-01-03\nTICKET-12348_Паша Попов_В работе_2024-01-04"
 	user := "Паша Попов"
 	tasks := GetTasks(text, &user, nil)
 	fmt.Println(tasks)
 }
+*/
